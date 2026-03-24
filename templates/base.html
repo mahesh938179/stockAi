@@ -1,0 +1,401 @@
+<!-- templates/base.html -->
+{% load static %}
+{% load stock_filters %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}StockAI Predictor{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#111827">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body ontouchstart="">
+
+    <!-- ✅ Mobile overlay — click చేస్తే sidebar close అవుతుంది -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    {% if user.is_authenticated %}
+    {% include 'partials/_sidebar.html' %}
+    {% endif %}
+
+    <div class="main-content {% if not user.is_authenticated %}no-sidebar{% endif %}">
+        <nav class="top-navbar">
+            <!-- Left: hamburger + title -->
+            <div class="navbar-left">
+                {% if user.is_authenticated %}
+                <button class="btn btn-link text-white p-1 me-1" id="sidebar-toggle">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+                {% endif %}
+                <div class="page-title-wrap">
+                    {% block page_title %}Dashboard{% endblock %}
+                </div>
+            </div>
+
+            <!-- Right: actions -->
+            <div class="navbar-right">
+                {% if market_status %}
+                <span class="badge rounded-pill d-inline-flex align-items-center"
+                    style="background:{{ market_status.color }}20;color:{{ market_status.color }};border:1px solid {{ market_status.color }}40;">
+                    <i class="fas fa-circle fa-xs me-1" style="color:{{ market_status.color }}"></i>
+                    {{ market_status.label }}
+                </span>
+                {% endif %}
+
+                {% if user.is_authenticated and user.profile.is_admin_or_higher %}
+                <button class="btn btn-sm btn-outline-primary" onclick="refreshAll()" id="btn-refresh-all">
+                    <i class="fas fa-sync-alt"></i>
+                    <span class="d-none d-lg-inline ms-1">Refresh All</span>
+                </button>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="d-none d-lg-inline ms-1">Logout</span>
+                    </button>
+                </form>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary">Login</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-outline-info">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div class="page-content">
+            {% if messages %}
+            <div class="container-fluid">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+
+        {% include 'partials/_footer.html' %}
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 mb-0 fw-semibold text-white" id="loading-text">Loading...</p>
+            <p class="text-muted small mt-1">Please wait</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── PWA ──────────────────────────────────────────
+        let deferredPrompt;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(() => console.log('SW Registered'))
+                    .catch(err => console.log('SW Error:', err));
+            });
+        }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const c = document.getElementById('pwa-install-container');
+            if (c) c.style.display = 'block';
+        });
+        window.addEventListener('appinstalled', () => {
+            const c = document.getElementById('pwa-install-container');
+            if (c) c.style.display = 'none';
+            deferredPrompt = null;
+        });
+        document.getElementById('pwa-install-btn')?.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                const c = document.getElementById('pwa-install-container');
+                if (c) c.style.display = 'none';
+            }
+            deferredPrompt = null;
+        });
+
+        // ── Global helpers ────────────────────────────────
+        function showLoading(text) {
+            document.getElementById('loading-text').innerText = text || 'Processing...';
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+        async function apiCall(url) {
+            showLoading('Running ML prediction models...');
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                // Only hide loading for non-background calls
+                if (!data || data.status !== 'success' || !url.includes('refresh')) {
+                    hideLoading();
+                }
+                return data;
+            } catch (error) {
+                hideLoading();
+                alert('Error: ' + error.message);
+                return null;
+            }
+        }
+
+        // ✅ Refresh single stock with persistent loading + polling
+        async function refreshStockWithLoading(symbol) {
+            showLoading(`Refreshing ${symbol} prediction...`);
+            try {
+                const response = await fetch(`/api/refresh/${symbol}/`);
+                const data = await response.json();
+                if (data.status === 'success' || data.status === 'running') {
+                    let elapsed = 0;
+                    // ✅ For single stock — just wait fixed time then reload
+                    // Single stock takes ~15-30s max
+                    let stockTimer = 5;
+                    const poll = setInterval(() => {
+                        stockTimer += 5;
+                        showLoading(`Running ${symbol} prediction... (${stockTimer}s)`);
+                        if (stockTimer >= 90) {
+                            clearInterval(poll);
+                            showLoading('Done! Reloading...');
+                            setTimeout(() => location.reload(), 500);
+                        }
+                    }, 5000);
+                    // Also check done flag
+                    const pollDone = setInterval(async () => {
+                        try {
+                            const check = await fetch('/api/predict-status/');
+                            const status = await check.json();
+                            if (status.done) {
+                                clearInterval(poll);
+                                clearInterval(pollDone);
+                                showLoading('Done! Reloading...');
+                                setTimeout(() => location.reload(), 500);
+                            }
+                        } catch (e) { }
+                    }, 5000);
+                } else {
+                    hideLoading();
+                }
+            } catch (e) {
+                hideLoading();
+            }
+        }
+        async function refreshAll() {
+            const btn = document.getElementById('btn-refresh-all');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span class="d-none d-lg-inline ms-1">Starting...</span>';
+            showLoading('Starting predictions...');
+
+            try {
+                const response = await fetch('/api/predict-all/');
+                const data = await response.json();
+
+                if (data.status === 'success' || data.status === 'running') {
+                    // Poll every 5s — reload as soon as predictions are done
+                    let elapsed = 0;
+                    const maxWait = 120; // max 2 min
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span class="d-none d-lg-inline ms-1">Running...</span>';
+
+                    const poll = setInterval(async () => {
+                        elapsed += 5;
+                        try {
+                            const check = await fetch('/api/predict-status/');
+                            const status = await check.json();
+                            // Show progress if available
+                            const prog = status.progress ? ` (${status.progress})` : ` (${elapsed}s)`;
+                            showLoading(`Running ML models...${prog}`);
+                            if (status.done || elapsed >= maxWait) {
+                                clearInterval(poll);
+                                showLoading('Predictions done! Reloading...');
+                                setTimeout(() => location.reload(), 800);
+                            }
+                        } catch (e) {
+                            showLoading(`Running ML models... (${elapsed}s)`);
+                            if (elapsed >= maxWait) {
+                                clearInterval(poll);
+                                location.reload();
+                            }
+                        }
+                    }, 5000);
+                } else {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-sync-alt"></i><span class="d-none d-lg-inline ms-1">Refresh All</span>';
+                }
+            } catch (e) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sync-alt"></i><span class="d-none d-lg-inline ms-1">Refresh All</span>';
+                hideLoading();
+            }
+            // ✅ Do NOT hideLoading here — stays visible until poll completes
+        }
+
+        // ── ✅ Sidebar toggle — desktop: collapse, mobile: show/hide ──
+        function isMobile() {
+            return window.innerWidth <= 992;
+        }
+
+        function openSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar) return;
+            if (isMobile()) {
+                sidebar.classList.add('show');
+                sidebar.classList.remove('collapsed');
+                if (overlay) overlay.classList.add('active');
+            } else {
+                sidebar.classList.remove('collapsed');
+                document.querySelector('.main-content')?.classList.remove('expanded');
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar) return;
+            if (isMobile()) {
+                sidebar.classList.remove('show');
+                if (overlay) overlay.classList.remove('active');
+            } else {
+                sidebar.classList.add('collapsed');
+                document.querySelector('.main-content')?.classList.add('expanded');
+            }
+        }
+
+        document.getElementById('sidebar-toggle')?.addEventListener('click', function (e) {
+            e.preventDefault();
+            const sidebar = document.querySelector('.sidebar');
+            if (!sidebar) return;
+            if (isMobile()) {
+                // Mobile: toggle show class
+                const isOpen = sidebar.classList.contains('show');
+                isOpen ? closeSidebar() : openSidebar();
+            } else {
+                // Desktop: toggle collapsed class
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                isCollapsed ? openSidebar() : closeSidebar();
+            }
+        });
+
+        // Overlay click → close sidebar
+        document.getElementById('sidebar-overlay')?.addEventListener('click', function () {
+            closeSidebar();
+        });
+
+        // ── Live Price Heartbeat ──────────────────────────
+        if (document.querySelector('.stock-card')) {
+            setInterval(async () => {
+                try {
+                    const response = await fetch('/api/live-prices/');
+                    const data = await response.json();
+                    if (data && data.status === 'success') {
+                        for (const [symbol, price] of Object.entries(data.prices)) {
+                            const priceEls = document.querySelectorAll(`[id="price-${symbol}"], .stock-card[onclick*="${symbol}"] .current-price`);
+                            priceEls.forEach(el => {
+                                const newPriceText = `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+                                if (el.innerText.trim() !== newPriceText) {
+                                    el.innerText = newPriceText;
+                                    el.classList.add('price-pulse-up');
+                                    setTimeout(() => el.classList.remove('price-pulse-up'), 3000);
+                                    const wrapper = el.closest('.stock-card-wrapper');
+                                    if (wrapper && wrapper.dataset.targetPrice) {
+                                        const target = parseFloat(wrapper.dataset.targetPrice);
+                                        const liveReturn = ((target - price) / price) * 100;
+                                        const returnEl = wrapper.querySelector('.predicted-return');
+                                        if (returnEl) {
+                                            const icon = liveReturn > 0 ? '▲' : (liveReturn < 0 ? '▼' : '▬');
+                                            returnEl.innerText = `${icon} ${liveReturn.toFixed(2)}%`;
+                                            returnEl.style.color = liveReturn > 0 ? '#00E676' : '#FF1744';
+                                            returnEl.style.transition = 'all 0.5s ease';
+                                            returnEl.style.transform = 'scale(1.1)';
+                                            setTimeout(() => returnEl.style.transform = 'scale(1)', 500);
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                } catch (e) { console.warn('Pulse failed:', e); }
+            }, 45000);
+        }
+
+        // ── Auto-refresh timestamp ────────────────────────
+        function updateTime() {
+            const el = document.getElementById('current-time');
+            if (el) {
+                el.textContent = new Date().toLocaleTimeString('en-IN', {
+                    hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+            }
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+
+    <script>
+        // ── Page Navigation & Form Submit Loading ─────────────────
+        // Show loading on ANY link click (except external, #, logout already handled)
+        document.addEventListener('click', function (e) {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            // Skip: external links, anchors, javascript:, empty
+            if (!href || href.startsWith('#') || href.startsWith('http') ||
+                href.startsWith('javascript') || href.startsWith('mailto')) return;
+            // Skip: links with data-no-loading
+            if (link.dataset.noLoading) return;
+            showLoading('Loading...');
+        });
+
+        // Show loading on ANY form submit
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            // Detect form type for better message
+            const action = form.action || '';
+            const hasPassword = form.querySelector('input[type="password"]');
+            const isLogout = action.includes('logout');
+
+            if (isLogout) {
+                showLoading('Logging out...');
+            } else if (hasPassword) {
+                showLoading('Signing in...');
+            } else {
+                showLoading('Please wait...');
+            }
+        });
+
+        // Hide loading when page is fully loaded (back button etc)
+        window.addEventListener('pageshow', function () {
+            hideLoading();
+        });
+
+        // Hide loading if page load takes too long (safety net)
+        window.addEventListener('load', function () {
+            hideLoading();
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

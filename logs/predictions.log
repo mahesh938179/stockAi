@@ -1,0 +1,208 @@
+[2026-03-20 16:26:25,499] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:36,475] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:36,500] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-20 16:27:36,500] INFO predictions: [TCS] Downloading latest data...
+[2026-03-20 16:27:41,622] INFO predictions: [TCS] Prediction: INR2377.65 (-0.54%) DOWN | HIGH
+[2026-03-20 16:27:41,709] INFO predictions: [WIPRO] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:41,716] INFO predictions: [WIPRO] Calibration done | 5d accuracy: 74.2%
+[2026-03-20 16:27:41,716] INFO predictions: [WIPRO] Downloading latest data...
+[2026-03-20 16:27:45,641] INFO predictions: [WIPRO] Prediction: INR188.40 (-1.31%) DOWN | HIGH
+[2026-03-20 16:27:45,730] INFO predictions: [TATASTEEL] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:45,738] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-20 16:27:45,738] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-20 16:27:49,100] INFO predictions: [TATASTEEL] Prediction: INR198.88 (+1.07%) UP | HIGH
+[2026-03-20 16:27:49,182] INFO predictions: [MARUTI] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:49,190] INFO predictions: [MARUTI] Calibration done | 5d accuracy: 65.9%
+[2026-03-20 16:27:49,191] INFO predictions: [MARUTI] Downloading latest data...
+[2026-03-20 16:27:54,779] INFO predictions: [MARUTI] Prediction: INR12601.00 (+0.00%) FLAT | HIGH
+[2026-03-20 16:27:54,863] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-20 16:27:54,875] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 16:27:54,875] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 16:28:00,011] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 16:28:00,091] INFO predictions: [BHEL] All models loaded successfully (ONNX mode)
+[2026-03-20 16:28:00,099] INFO predictions: [BHEL] Calibration done | 5d accuracy: 56.1%
+[2026-03-20 16:28:00,100] INFO predictions: [BHEL] Downloading latest data...
+[2026-03-20 16:28:04,073] INFO predictions: [BHEL] Prediction: INR261.15 (-0.34%) DOWN | HIGH
+[2026-03-20 18:25:17,135] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:17,156] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-20 18:25:17,156] INFO predictions: [TCS] Downloading latest data...
+[2026-03-20 18:25:17,656] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-20 18:25:18,170] INFO predictions: [TCS] Prediction: INR2377.65 (-0.54%) DOWN | HIGH
+[2026-03-20 18:25:18,239] INFO predictions: [WIPRO] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:18,302] INFO predictions: [WIPRO] Calibration done | 5d accuracy: 74.2%
+[2026-03-20 18:25:18,302] INFO predictions: [WIPRO] Downloading latest data...
+[2026-03-20 18:25:18,543] INFO predictions: [WIPRO] yfinance download OK (90 rows)
+[2026-03-20 18:25:18,795] INFO predictions: [WIPRO] Prediction: INR188.48 (-1.27%) DOWN | HIGH
+[2026-03-20 18:25:18,893] INFO predictions: [TATASTEEL] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:18,927] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-20 18:25:18,935] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-20 18:25:19,146] INFO predictions: [TATASTEEL] yfinance download OK (90 rows)
+[2026-03-20 18:25:19,312] INFO predictions: [TATASTEEL] Prediction: INR198.80 (+1.03%) UP | HIGH
+[2026-03-20 18:25:19,423] INFO predictions: [MARUTI] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:19,445] INFO predictions: [MARUTI] Calibration done | 5d accuracy: 65.9%
+[2026-03-20 18:25:19,459] INFO predictions: [MARUTI] Downloading latest data...
+[2026-03-20 18:25:19,656] INFO predictions: [MARUTI] yfinance download OK (90 rows)
+[2026-03-20 18:25:19,926] INFO predictions: [MARUTI] Prediction: INR12601.00 (+0.00%) FLAT | HIGH
+[2026-03-20 18:25:20,023] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:20,048] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:25:20,050] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:25:20,386] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:25:20,631] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:25:20,717] INFO predictions: [BHEL] All models loaded successfully (ONNX mode)
+[2026-03-20 18:25:20,738] INFO predictions: [BHEL] Calibration done | 5d accuracy: 56.1%
+[2026-03-20 18:25:20,739] INFO predictions: [BHEL] Downloading latest data...
+[2026-03-20 18:25:20,992] INFO predictions: [BHEL] yfinance download OK (90 rows)
+[2026-03-20 18:25:21,187] INFO predictions: [BHEL] Prediction: INR261.15 (-0.34%) DOWN | HIGH
+[2026-03-20 18:25:22,981] INFO predictions: predict_all background task completed
+[2026-03-20 18:25:52,493] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:25:52,494] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:25:53,044] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:25:53,336] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:25:53,722] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:28:22,902] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:28:22,905] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:28:23,292] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:28:23,635] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:28:24,050] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:30:19,240] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:30:19,241] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:30:19,802] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:30:20,063] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:30:20,515] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:35:01,611] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-20 18:35:01,628] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:35:01,628] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:35:02,970] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:35:03,258] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:35:03,588] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:38:19,511] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-20 18:38:19,525] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:38:19,526] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:38:20,062] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:38:20,303] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:38:20,674] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:38:33,663] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:38:33,664] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:38:34,206] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:38:34,619] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:38:35,012] INFO predictions: [AXISBANK] Background refresh complete
+[2026-03-20 18:43:24,777] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:24,795] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-20 18:43:24,796] INFO predictions: [TCS] Downloading latest data...
+[2026-03-20 18:43:26,247] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-20 18:43:26,724] INFO predictions: [TCS] Prediction: INR2377.65 (-0.54%) DOWN | HIGH
+[2026-03-20 18:43:27,097] INFO predictions: predict_all: 1/6 done (TCS)
+[2026-03-20 18:43:27,177] INFO predictions: [WIPRO] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:27,189] INFO predictions: [WIPRO] Calibration done | 5d accuracy: 74.2%
+[2026-03-20 18:43:27,189] INFO predictions: [WIPRO] Downloading latest data...
+[2026-03-20 18:43:27,478] INFO predictions: [WIPRO] yfinance download OK (90 rows)
+[2026-03-20 18:43:27,755] INFO predictions: [WIPRO] Prediction: INR188.54 (-1.24%) DOWN | HIGH
+[2026-03-20 18:43:28,113] INFO predictions: predict_all: 2/6 done (WIPRO)
+[2026-03-20 18:43:28,183] INFO predictions: [TATASTEEL] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:28,197] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-20 18:43:28,198] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-20 18:43:28,399] INFO predictions: [TATASTEEL] yfinance download OK (90 rows)
+[2026-03-20 18:43:28,600] INFO predictions: [TATASTEEL] Prediction: INR198.56 (+0.91%) UP | HIGH
+[2026-03-20 18:43:28,938] INFO predictions: predict_all: 3/6 done (TATASTEEL)
+[2026-03-20 18:43:28,984] INFO predictions: [MARUTI] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:29,002] INFO predictions: [MARUTI] Calibration done | 5d accuracy: 65.9%
+[2026-03-20 18:43:29,007] INFO predictions: [MARUTI] Downloading latest data...
+[2026-03-20 18:43:29,305] INFO predictions: [MARUTI] yfinance download OK (90 rows)
+[2026-03-20 18:43:29,540] INFO predictions: [MARUTI] Prediction: INR12601.00 (+0.00%) FLAT | HIGH
+[2026-03-20 18:43:29,857] INFO predictions: predict_all: 4/6 done (MARUTI)
+[2026-03-20 18:43:29,905] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:29,922] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-20 18:43:29,925] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-20 18:43:30,219] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-20 18:43:30,468] INFO predictions: [AXISBANK] Prediction: INR1194.81 (-0.76%) DOWN | HIGH
+[2026-03-20 18:43:30,816] INFO predictions: predict_all: 5/6 done (AXISBANK)
+[2026-03-20 18:43:30,875] INFO predictions: [BHEL] All models loaded successfully (ONNX mode)
+[2026-03-20 18:43:30,885] INFO predictions: [BHEL] Calibration done | 5d accuracy: 56.1%
+[2026-03-20 18:43:30,886] INFO predictions: [BHEL] Downloading latest data...
+[2026-03-20 18:43:31,076] INFO predictions: [BHEL] yfinance download OK (90 rows)
+[2026-03-20 18:43:31,299] INFO predictions: [BHEL] Prediction: INR261.15 (-0.34%) DOWN | HIGH
+[2026-03-20 18:43:31,671] INFO predictions: predict_all: 6/6 done (BHEL)
+[2026-03-20 18:43:31,671] INFO predictions: predict_all completed: 6/6 stocks
+[2026-03-20 18:44:23,389] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-20 18:44:23,390] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-20 18:44:24,092] INFO predictions: [TATASTEEL] yfinance download OK (90 rows)
+[2026-03-20 18:44:24,333] INFO predictions: [TATASTEEL] Prediction: INR198.51 (+0.88%) UP | HIGH
+[2026-03-20 18:44:24,726] INFO predictions: [TATASTEEL] Background refresh complete
+[2026-03-24 18:21:27,353] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:27,441] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-24 18:21:27,442] INFO predictions: [TCS] Downloading latest data...
+[2026-03-24 18:21:28,176] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-24 18:21:28,780] INFO predictions: [TCS] Prediction: INR2395.20 (-0.15%) DOWN | HIGH
+[2026-03-24 18:21:29,128] INFO predictions: predict_all: 1/6 done (TCS)
+[2026-03-24 18:21:29,546] INFO predictions: [WIPRO] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:29,649] INFO predictions: [WIPRO] Calibration done | 5d accuracy: 74.2%
+[2026-03-24 18:21:29,650] INFO predictions: [WIPRO] Downloading latest data...
+[2026-03-24 18:21:29,941] INFO predictions: [WIPRO] yfinance download OK (90 rows)
+[2026-03-24 18:21:30,232] INFO predictions: [WIPRO] Prediction: INR186.01 (-1.45%) DOWN | HIGH
+[2026-03-24 18:21:30,524] INFO predictions: predict_all: 2/6 done (WIPRO)
+[2026-03-24 18:21:31,050] INFO predictions: [TATASTEEL] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:31,131] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-24 18:21:31,132] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-24 18:21:31,546] INFO predictions: [TATASTEEL] yfinance download OK (90 rows)
+[2026-03-24 18:21:31,926] INFO predictions: [TATASTEEL] Prediction: INR192.97 (+1.14%) UP | HIGH
+[2026-03-24 18:21:32,294] INFO predictions: predict_all: 3/6 done (TATASTEEL)
+[2026-03-24 18:21:32,717] INFO predictions: [MARUTI] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:32,801] INFO predictions: [MARUTI] Calibration done | 5d accuracy: 65.9%
+[2026-03-24 18:21:32,802] INFO predictions: [MARUTI] Downloading latest data...
+[2026-03-24 18:21:33,073] INFO predictions: [MARUTI] yfinance download OK (90 rows)
+[2026-03-24 18:21:33,624] INFO predictions: [MARUTI] Prediction: INR12464.00 (+0.00%) FLAT | HIGH
+[2026-03-24 18:21:34,119] INFO predictions: predict_all: 4/6 done (MARUTI)
+[2026-03-24 18:21:34,541] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:34,620] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-24 18:21:34,621] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-24 18:21:35,035] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-24 18:21:35,448] INFO predictions: [AXISBANK] Prediction: INR1189.33 (-0.28%) DOWN | HIGH
+[2026-03-24 18:21:35,905] INFO predictions: predict_all: 5/6 done (AXISBANK)
+[2026-03-24 18:21:36,309] INFO predictions: [BHEL] All models loaded successfully (ONNX mode)
+[2026-03-24 18:21:36,440] INFO predictions: [BHEL] Calibration done | 5d accuracy: 56.1%
+[2026-03-24 18:21:36,440] INFO predictions: [BHEL] Downloading latest data...
+[2026-03-24 18:21:37,073] INFO predictions: [BHEL] yfinance download OK (90 rows)
+[2026-03-24 18:21:37,418] INFO predictions: [BHEL] Prediction: INR256.21 (-0.77%) DOWN | HIGH
+[2026-03-24 18:21:37,790] INFO predictions: predict_all: 6/6 done (BHEL)
+[2026-03-24 18:21:37,791] INFO predictions: predict_all completed: 6/6 stocks
+[2026-03-24 22:53:56,841] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-24 22:53:56,845] INFO predictions: [TCS] All models loaded successfully (ONNX mode)
+[2026-03-24 22:53:56,920] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-24 22:53:56,922] INFO predictions: [TCS] Downloading latest data...
+[2026-03-24 22:53:56,923] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-24 22:53:56,925] INFO predictions: [TCS] Downloading latest data...
+[2026-03-24 22:53:57,540] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-24 22:53:57,564] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-24 22:53:58,155] INFO predictions: [TCS] Prediction: INR2395.20 (-0.15%) DOWN | HIGH
+[2026-03-24 22:53:58,167] INFO predictions: [TCS] Prediction: INR2395.20 (-0.15%) DOWN | HIGH
+[2026-03-24 22:53:58,175] ERROR predictions: Flutter refresh TCS: NOT NULL constraint failed: predictions_stockprediction.data_date
+[2026-03-24 22:53:58,384] INFO predictions: [WIPRO] All models loaded successfully (ONNX mode)
+[2026-03-24 22:53:58,452] INFO predictions: [WIPRO] Calibration done | 5d accuracy: 74.2%
+[2026-03-24 22:53:58,452] INFO predictions: [WIPRO] Downloading latest data...
+[2026-03-24 22:53:58,628] INFO predictions: [WIPRO] yfinance download OK (90 rows)
+[2026-03-24 22:53:58,769] INFO predictions: [WIPRO] Prediction: INR185.97 (-1.47%) DOWN | HIGH
+[2026-03-24 22:53:59,042] INFO predictions: [TATASTEEL] All models loaded successfully (ONNX mode)
+[2026-03-24 22:53:59,085] INFO predictions: [TATASTEEL] Calibration done | 5d accuracy: 71.8%
+[2026-03-24 22:53:59,085] INFO predictions: [TATASTEEL] Downloading latest data...
+[2026-03-24 22:53:59,241] INFO predictions: [TATASTEEL] yfinance download OK (90 rows)
+[2026-03-24 22:53:59,379] INFO predictions: [TATASTEEL] Prediction: INR193.08 (+1.20%) UP | HIGH
+[2026-03-24 22:53:59,606] INFO predictions: [MARUTI] All models loaded successfully (ONNX mode)
+[2026-03-24 22:53:59,658] INFO predictions: [MARUTI] Calibration done | 5d accuracy: 65.9%
+[2026-03-24 22:53:59,659] INFO predictions: [MARUTI] Downloading latest data...
+[2026-03-24 22:53:59,820] INFO predictions: [MARUTI] yfinance download OK (90 rows)
+[2026-03-24 22:53:59,999] INFO predictions: [MARUTI] Prediction: INR12464.00 (+0.00%) FLAT | HIGH
+[2026-03-24 22:54:00,216] INFO predictions: [AXISBANK] All models loaded successfully (ONNX mode)
+[2026-03-24 22:54:00,250] INFO predictions: [AXISBANK] Calibration done | 5d accuracy: 69.8%
+[2026-03-24 22:54:00,252] INFO predictions: [AXISBANK] Downloading latest data...
+[2026-03-24 22:54:00,432] INFO predictions: [AXISBANK] yfinance download OK (90 rows)
+[2026-03-24 22:54:00,624] INFO predictions: [AXISBANK] Prediction: INR1189.33 (-0.28%) DOWN | HIGH
+[2026-03-24 22:54:00,899] INFO predictions: [BHEL] All models loaded successfully (ONNX mode)
+[2026-03-24 22:54:00,941] INFO predictions: [BHEL] Calibration done | 5d accuracy: 56.1%
+[2026-03-24 22:54:00,941] INFO predictions: [BHEL] Downloading latest data...
+[2026-03-24 22:54:01,104] INFO predictions: [BHEL] yfinance download OK (90 rows)
+[2026-03-24 22:54:01,288] INFO predictions: [BHEL] Prediction: INR256.21 (-0.77%) DOWN | HIGH
+[2026-03-24 22:54:49,664] INFO predictions: [TCS] Calibration done | 5d accuracy: 74.9%
+[2026-03-24 22:54:49,664] INFO predictions: [TCS] Downloading latest data...
+[2026-03-24 22:54:50,314] INFO predictions: [TCS] yfinance download OK (90 rows)
+[2026-03-24 22:54:50,635] INFO predictions: [TCS] Prediction: INR2395.20 (-0.15%) DOWN | HIGH
+[2026-03-24 22:54:50,656] ERROR predictions: Flutter refresh TCS: NOT NULL constraint failed: predictions_stockprediction.data_date
